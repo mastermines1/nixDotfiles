@@ -1,6 +1,7 @@
 {
   pkgs,
   settings,
+  inputs,
   ...
 }: {
   # Let Home Manager install and manage itself.
@@ -9,7 +10,7 @@
   home = {
     username = settings.username;
     homeDirectory = "/home/${settings.username}";
-    stateVersion = "23.11";
+    stateVersion = "26.05";
   };
 
   imports =
@@ -19,14 +20,15 @@
     ++ (map (m: ../../modules/hm + m) [
       /app/editors/${settings.editor}
       /app/media/mpv.nix
-			/app/media/mpd.nix
+      /app/media/mpd.nix
       /app/music-creation/reaper
-      /wm/${settings.wm}.nix
+      /wm/${settings.wm}
       /style
 
-      /lang/csharp
-      /lang/python
+      # /lang/csharp
+      # /lang/python
     ]);
+
 
   services = {
   };
@@ -37,9 +39,14 @@
     gnome-disk-utility
     file-roller
 
+    thunderbird
+
+		inputs.waterfox.packages.${system}.default
     libreoffice-fresh
 
-    yt-dlp
+    # yt-dlp
+
+    gthumb
     # spotify
 
     #WINE
@@ -51,7 +58,7 @@
 
     #messages
     discord
-    whatsapp-for-linux
+    karere
 
     qbittorrent
     distrobox
@@ -63,17 +70,18 @@
     kid3
 
     gimp
+    zathura
 
-		dooit
+    dooit
 
-		networkmanagerapplet
+    networkmanagerapplet
 
-    wineWowPackages.stagingFull  # 32-bit and 64-bit Wine support
+    jupyter
+
+    # wineWowPackages.stagingFull  # 32-bit and 64-bit Wine support
     winetricks
     dxvk
     libpulseaudio
     vulkan-tools
-    mesa
-
   ];
 }

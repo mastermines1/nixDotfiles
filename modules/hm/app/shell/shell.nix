@@ -6,9 +6,7 @@
 }: let
   # My shell aliases
   myAliases = {
-    cat = "bat";
     htop = "btop";
-    fd = "fd -Lu";
     ls = "eza";
     cd = "z";
     df = "df -h";
@@ -26,9 +24,11 @@ in {
     tldr
     eza
     feh
-    btop
+    btop-rocm
+		rocmPackages.rocm-smi
     fzf
     lazygit
+		yazi
   ];
 
   imports = [./tmux.nix];

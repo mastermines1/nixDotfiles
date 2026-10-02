@@ -1,8 +1,12 @@
 {settings, ...}: {
   programs.git = {
     enable = true;
-    userName = "Mastermines1";
-    userEmail = settings.git-email;
+    settings = {
+      user = {
+        name = "Mastermines1";
+        email = settings.git-email;
+      };
+    };
   };
   programs.gh = {
     enable = true;

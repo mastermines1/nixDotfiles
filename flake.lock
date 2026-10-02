@@ -286,6 +286,7 @@
         "nixpkgs": "nixpkgs",
         "secrets": "secrets",
         "stylix": "stylix",
+        "waterfox": "waterfox",
         "zen-browser": "zen-browser"
       }
     },
@@ -414,6 +415,29 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "base16-zed",
+        "type": "github"
+      }
+    },
+    "waterfox": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1790774157,
+        "narHash": "sha256-gjIac4u2mzwORBS50FN7bS5nrabdXAKIAf5RA2CIZnE=",
+        "owner": "realitymolder",
+        "repo": "waterfox-flake",
+        "rev": "81b89081f4464fa23e2546d6596863509c9a3545",
+        "type": "github"
+      },
+      "original": {
+        "owner": "realitymolder",
+        "repo": "waterfox-flake",
         "type": "github"
       }
     },

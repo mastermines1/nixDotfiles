@@ -17,7 +17,19 @@
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    stylix.url = "github:danth/stylix";
+
+    waterfox = {
+      url = "github:realitymolder/waterfox-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+    };
+
+    stylix = {
+      url = "github:danth/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     neovim-nightly-overlay = {
       url = "github:nix-community/neovim-nightly-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -36,7 +48,6 @@
     lib = nixpkgs.lib;
     vars = secrets.vars;
   in {
-    nix.nixPath = ["nixpkgs=${inputs.nixpkgs}"];
     nixosConfigurations = {
       desktop = let
         settings = {
@@ -60,8 +71,12 @@
             ./profiles/desktop/default.nix
             stylix.nixosModules.stylix
             home-manager.nixosModules.home-manager
+
+            {disabledModules = ["${inputs.stylix}/modules/kmscon/nixos.nix"];}
             {
               home-manager.useGlobalPkgs = true;
+              home-manager.backupFileExtension = "backup";
+
               home-manager.useUserPackages = true;
               home-manager.users."${vars.name}".imports = [
                 ./profiles/desktop/home.nix

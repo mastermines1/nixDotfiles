@@ -4,9 +4,6 @@
 		/fuzzel
   ];
 
-  home.packages = with pkgs; [
-    hyprpaper
-  ];
 
   xdg.portal = {
     enable = true;

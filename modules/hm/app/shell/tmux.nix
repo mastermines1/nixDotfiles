@@ -9,7 +9,6 @@
     clock24 = true;
     mouse = true;
     prefix = "C-Space";
-    keyMode = "vi";
     baseIndex = 1;
     escapeTime = 0;
     plugins = with pkgs.tmuxPlugins; [
@@ -49,6 +48,8 @@ bind-key -T copy-mode-vi 'C-h' select-pane -L
 bind-key -T copy-mode-vi 'C-j' select-pane -D
 bind-key -T copy-mode-vi 'C-k' select-pane -U
 bind-key -T copy-mode-vi 'C-l' select-pane -R
+bind r source-file \"~/.config/tmux/tmux.conf
+bind E show-env -g
   	";
   };
 }

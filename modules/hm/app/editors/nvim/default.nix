@@ -5,6 +5,7 @@
   ...
 }: {
   home.packages = with pkgs; [
+    inputs.neovim-nightly-overlay.packages.${pkgs.system}.default
     nixd
     lua-language-server
     sourcekit-lsp
@@ -19,20 +20,14 @@
     uncrustify
     gdb
     clang-tools
-		typescript-language-server
-		python3Packages.python-lsp-server
-		ruff
-		tinymist
-		typst
-		mypy
+    typescript-language-server
+    # python3Packages.python-lsp-server
+    ruff
+    tinymist
+    typst
+    mypy
+    bash-language-server
   ];
-
-  programs.neovim = {
-		enable = true;
-		package = inputs.neovim-nightly-overlay.packages.${pkgs.system}.default;
-    vimAlias = true;
-    defaultEditor = true;
-  };
 
   # home.file.".config/nvim" = {
   #   source = ./.;

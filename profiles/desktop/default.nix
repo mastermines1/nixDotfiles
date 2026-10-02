@@ -10,37 +10,36 @@
       ../desktop_base
     ]
     ++ (map (m: ../../modules/nix + m) [
-         "/gpu/amd-rx570.nix"
+      "/gpu/amd-rx570.nix"
       "/wm/${settings.wm}.nix"
       "/style"
     ]);
 
   users.users.${settings.name} = {
     isNormalUser = true;
-    extraGroups = ["kvm" "networkmanager" "wheel" "dialout" "audio" "adbusers"];
-		shell = pkgs.fish;
-		ignoreShellProgramCheck = true;
+    extraGroups = ["kvm" "networkmanager" "wheel" "dialout" "audio" "adbusers" "vboxusers"];
+    shell = pkgs.fish;
+    ignoreShellProgramCheck = true;
   };
 
-programs.virt-manager.enable = true;
+  programs.virt-manager.enable = true;
 
-users.groups.libvirtd.members = ["${settings.name}"];
+  users.groups.libvirtd.members = ["${settings.name}"];
 
-virtualisation.libvirtd.enable = true;
 
-virtualisation.spiceUSBRedirection.enable = true;
 
   networking = {
     hostName = settings.username + "-desktop";
     firewall = {
+      allowedTCPPorts = [22000 8384];
+      allowedUDPPorts = [22000 21027 41641];
     };
-    # nameservers = [
-    #   "8.8.8.8"
-    # ];
+    nameservers = ["8.8.8.8" "1.1.1.1"];
   };
 
+
   virtualisation = {
-    podman.enable = true;
+		virtualbox.host.enable = true;
   };
 
   hardware.enableAllFirmware = true;
@@ -53,12 +52,31 @@ virtualisation.spiceUSBRedirection.enable = true;
 
     mullvad-vpn = {
       enable = true;
-      package = pkgs.mullvad-vpn;
+			gui.enable = true;
     };
-    udev.packages = [ pkgs.android-udev-rules];
-		resolved.enable = true;
+    resolved = {
+			enable = true;
+			dnsovertls = "false";
+		};
 
-	};
+    tailscale = {
+      enable = true;
+    };
+
+    syncthing = {
+      enable = true;
+			user = settings.username;
+			configDir = "/home/${settings.username}/.config";
+      dataDir = "/home/${settings.username}/sync";
+      openDefaultPorts = true;
+
+			settings = {
+				options = {
+					listenAdresses = [ "default" "0.0.0.0:8384" ];
+				};
+			};
+    };
+  };
 
   programs = {
     steam.enable = true;
@@ -66,7 +84,6 @@ virtualisation.spiceUSBRedirection.enable = true;
       enable = true;
       flake = settings.dotDir;
     };
-    adb.enable = true;
   };
 
   fileSystems."/run/mount/HHD" = {
@@ -74,7 +91,12 @@ virtualisation.spiceUSBRedirection.enable = true;
     fsType = "ext4";
   };
 
-	nixpkgs.config.allowUnfree = true;
+  fileSystems."/run/mount/sync" = {
+    device = "/dev/disk/by-uuid/84e84ba4-bb25-46d3-a4c1-0aac369eb09e";
+    fsType = "ext4";
+  };
 
-  system.stateVersion = "23.11";
+  nixpkgs.config.allowUnfree = true;
+
+  system.stateVersion = "26.05";
 }

@@ -15,6 +15,6 @@
     ]);
 
   home.packages = with pkgs; [
-		ntfs3g
+		# man-pages
   ];
 }

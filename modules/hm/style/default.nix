@@ -32,12 +32,12 @@ in {
       };
 
       monospace = {
-        name = "Fira Code";
-        package = pkgs.fira-code;
+        name = "JetBrainsMono Nerd Font";
+        package = pkgs.nerd-fonts.jetbrains-mono;
       };
 
       emoji = {
-        package = pkgs.noto-fonts-emoji;
+        package = pkgs.noto-fonts-color-emoji;
         name = "Noto Color Emoji";
       };
       sizes = {

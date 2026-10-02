@@ -46,7 +46,7 @@
     };
 
     "custom/music" = {
-      format = "{icon}{}";
+      format = "{icon}{text}";
       format-icons = {
         Paused = "";
         Stopped = "";
@@ -55,16 +55,15 @@
       tooltip = true;
       exec = "cavay -b 16 ";
       return-type = "json";
-      on-click = "playerctl play-pause";
-      on-scroll-up = "playerctl next";
-      on-scroll-down = "playerctl previous";
+      on-click = "mpc toggle";
+      on-scroll-up = "mpc next";
+      on-scroll-down = "mpc prev";
       on-click-right = ''
-
         #!/usr/bin/env bash
-        if [ $(hyprctl clients -j | jq 'map(select(.title == "inori")) | length > 0') = "true" ]; then
-        	pkill inori
+        if [ $(hyprctl clients -j | jq 'map(select(.title == "rmpc")) | length > 0') = "true" ]; then
+        	pkill rmpc
         else
-        	hyprctl dispatch exec "[workspace 6 silent ] alacritty -T inori -e inori"
+        	hyprctl dispatch "hl.dsp.exec_cmd(\"kitty -T rmpc -e rmpc\",{maximize=true})"
         fi
       '';
     };
@@ -91,6 +90,7 @@ in {
   home.packages = with pkgs; [
     pavucontrol
     alsa-utils
+    mpc
   ];
 
   programs.waybar = {
