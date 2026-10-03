@@ -25,10 +25,10 @@ in {
     eza
     feh
     btop-rocm
-		rocmPackages.rocm-smi
+    rocmPackages.rocm-smi
     fzf
     lazygit
-		yazi
+    yazi
   ];
 
   imports = [./tmux.nix];
@@ -84,12 +84,12 @@ in {
       enable = true;
       interactiveShellInit = ''
         set fish_greeting # Disable greeting
+				set EDITOR nvim
       '';
       shellAliases = myAliases;
 
-
-			plugins = [
-			];
+      plugins = [
+      ];
     };
 
     # starship = {

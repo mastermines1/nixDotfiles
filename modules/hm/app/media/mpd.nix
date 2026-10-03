@@ -4,29 +4,26 @@
   config,
   ...
 }: {
-  services.mpd = {
-    enable = true;
-    package = pkgs.mpd;
-    musicDirectory = "${config.home.homeDirectory}/music";
-    playlistDirectory = "${config.home.homeDirectory}/music/Playlists";
-    # extraConfig = ''
-    #   audio_output {
-    #     type "alsa"
-    #     name "My ALSA"
-    #     # device			"hw:0,0"	# optional
-    #     # format			"44100:16:2"	# optional
-    #     mixer_type		"hardware"
-    #     mixer_device	"default"
-    #     mixer_control	"PCM"
-    #   }
-    # '';
-  };
-  services.mpd-mpris = {
-    enable = true;
-    mpd.useLocal = true;
+  services = {
+    mpd = {
+      enable = true;
+      package = pkgs.mpd;
+      musicDirectory = "${config.home.homeDirectory}/music";
+      playlistDirectory = "${config.home.homeDirectory}/music/Playlists";
+      extraConfig = ''
+        audio_output {
+          type "pipewire"
+          name "PipeWire"
+        }
+      '';
+    };
+    mpd-mpris = {
+      enable = true;
+      mpd.useLocal = true;
+    };
   };
   home.packages = with pkgs; [
-		mpd-discord-rpc
+    mpd-discord-rpc
     rmpc
     mpc
     beets
