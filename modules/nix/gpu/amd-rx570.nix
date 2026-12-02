@@ -8,7 +8,7 @@
     # Mesa
     enable = true;
     ## radv: an open-source Vulkan driver from freedesktop
-
+    boot.initrd.kernelModules = ["amdgpu"];
     enable32Bit = true;
 
     ## amdvlk: an open-source Vulkan driver from AMD

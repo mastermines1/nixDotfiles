@@ -1,17 +1,21 @@
 {pkgs, ...}: {
+
   home.packages = [
     (
       pkgs.writeScriptBin "workspaces" ''
         #!/usr/bin/env bash
         set -euo pipefail
 
-        # Taken from https://Diaoul/dotfiles
+        # Adapted from https://Diaoul/dotfiles
         # Maintain 10 persistent workspaces across multiple monitors
         # This script assumes that the monitors are in horizontal layout and already
         # correctly setup
 
         declare -i last_called=0
         declare -i throttle_by=4
+
+
+				config=[1,1,1,1,0,0,1,0,1,0]
 
         @throttle() {
           # shellcheck disable=SC2155
@@ -32,13 +36,14 @@
 
           # configure workspace
           workspace_json=$(echo "$workspaces_json" | jq -r ".[] | select(.id == $id)")
-          current_monitor=$(echo "$workspaces_json" | jq -r ".[] | select(.id == $id).monitor")
+          current_monitor=$(echo "$workspaces_json" | jq -r ".[] | select(.id == $id).name")
           if [ -z "$workspace_json" ]; then
             echo "Workspace $id does not exist, creating it"
             hyprctl dispatch workspace "$id" >/dev/null
           fi
           if [ -z "$workspace_json" ] || [ "$current_monitor" != "$monitor" ]; then
             echo "Setting workspace $id to monitor $monitor"
+						echo "id:$id monitor:$monitor"
             hyprctl dispatch moveworkspacetomonitor "$id" "$monitor" >/dev/null
           fi
         }
@@ -56,7 +61,7 @@
           if [[ "''${#monitors[@]}" == 1 ]]; then
             for ((i = 10; i >= 1; i--)); do
               move "$workspaces_json" $i "''${monitors[0]}"
-            done
+						done
           elif [[ "''${#monitors[@]}" == 2 ]]; then
             for ((i = 10; i >= 6; i--)); do
               move "$workspaces_json" $i "''${monitors[1]}"
@@ -122,7 +127,7 @@
           ;;
         listen)
           echo "Listening to monitor events..."
-          ${pkgs.socat} -U - "UNIX-CONNECT:$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock" | while read -r line; do handle_event "$line"; done
+          ${pkgs.socat + /bin/socat} -U - "UNIX-CONNECT:$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock" | while read -r line; do handle_event "$line"; done
           ;;
         help)
           cli_help

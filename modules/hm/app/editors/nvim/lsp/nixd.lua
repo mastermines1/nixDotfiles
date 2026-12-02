@@ -22,7 +22,7 @@ return {
 			},
 			options = {
 				nixos = {
-				expr = "(builtins.getFlake (builtins.toString ./.dotfiles)).nixosConfigurations.laptop.options",
+					expr = "(builtins.getFlake (builtins.toString ./.dotfiles)).nixosConfigurations.laptop.options",
 				},
 			},
 		},

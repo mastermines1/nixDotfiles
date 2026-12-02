@@ -27,11 +27,6 @@
   # Enable CUPS to print documents.
   services = {
     printing.enable = true;
-    avahi = {
-      enable = true;
-      nssmdns4 = true;
-      openFirewall = true;
-    };
     gnome.gnome-keyring.enable = true;
     gvfs.enable = true;
     devmon.enable = true;
@@ -43,7 +38,6 @@
     openssl
     libressl
     libnotify
-    inputs.zen-browser.packages."${system}".default
   ];
 
   environment.localBinInPath = true;

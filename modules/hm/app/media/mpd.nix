@@ -7,17 +7,17 @@ config,
   services.mpd= {
     enable = true;
     package = pkgs.mpd;
-    musicDirectory = "${config.home.homeDirectory}/Music";
-    playlistDirectory = "${config.home.homeDirectory}/Music/Playlists";
+    musicDirectory = "${config.home.homeDirectory}/music";
+    playlistDirectory = "${config.home.homeDirectory}/music/Playlists";
   };
 	services.mpd-mpris = {
 		enable = true;
-		mpd.useLocal = true;
 	};
 	home.packages = with pkgs; [
-		inori
-		mpc-cli
-		beets
+		mpc
+		beets 
+		rmpc
+	 	
 	];
 
 	home.file.".config/inori/config.toml".text = ''

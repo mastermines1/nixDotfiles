@@ -13,14 +13,18 @@
       flake = true;
     };
 
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     stylix.url = "github:danth/stylix";
     neovim-nightly-overlay = {
       url = "github:nix-community/neovim-nightly-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    waterfox = {
+      url = "github:realitymolder/waterfox-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
     };
   };
 
@@ -31,6 +35,7 @@
     stylix,
     neovim-nightly-overlay,
     secrets,
+    waterfox,
     ...
   }: let
     lib = nixpkgs.lib;
@@ -63,6 +68,7 @@
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
+
               home-manager.users."${vars.name}".imports = [
                 ./profiles/desktop/home.nix
               ];
@@ -141,6 +147,7 @@
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
+              home-manager.backupFileExtension = ".bak";
               home-manager.users."${vars.name}".imports = [
                 ./profiles/laptop/home.nix
               ];

@@ -2,11 +2,11 @@
   services.mako = {
     enable = true;
     settings = {
-      borderSize = 2;
-      borderRadius = 8;
-      defaultTimeout = 5000;
+      border-size = 2;
+      border-radius = 8;
+      default-timeout = 5000;
       anchor = "bottom-right";
-      output = "HDMI-A-1";
+      # output = "0";
     };
   };
 }

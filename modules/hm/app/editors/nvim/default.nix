@@ -5,9 +5,10 @@
   ...
 }: {
   home.packages = with pkgs; [
+    inputs.neovim-nightly-overlay.packages.${pkgs.system}.default
     nixd
     lua-language-server
-    sourcekit-lsp
+    # sourcekit-lsp
     stylua
     statix
     deadnix
@@ -25,23 +26,9 @@
 		tinymist
 		typst
 		mypy
+		bash-language-server
   ];
 
-  programs.neovim = {
-		enable = true;
-		package = inputs.neovim-nightly-overlay.packages.${pkgs.system}.default;
-    vimAlias = true;
-    defaultEditor = true;
-  };
 
-  # home.file.".config/nvim" = {
-  #   source = ./.;
-  #   recursive = true;
-  # };
 
-  # home.file.".config/nvim/lua/settings.lua".text = ''
-  #   vim.g.dotDir = "${settings.dotDir}"
-  #   vim.g.profileName = "${settings.profile}"
-  #   vim.g.gdb_path = "${pkgs.gdb}/bin/gdb"
-  # '';
 }

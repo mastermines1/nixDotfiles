@@ -1,6 +1,7 @@
 {
   pkgs,
   settings,
+	inputs,
   ...
 }: {
   # Let Home Manager install and manage itself.
@@ -19,12 +20,11 @@
     ++ (map (m: ../../modules/hm + m) [
       /app/editors/${settings.editor}
       /app/media/mpv.nix
+      /app/media/mpd.nix
       # /app/music-creation/reaper
       /wm/${settings.wm}.nix
       /style
-
     ]);
-
   services = {
   };
 
@@ -34,36 +34,40 @@
     gnome-disk-utility
     file-roller
 
+    thunderbird
+
     yt-dlp
-    spotify-qt
-		librespot
+    # spotify-qt
+    librespot
 
     #WINE
     wine
-    bottles
+    # bottles
 
     #games
     # legendary-gl
-    # prismlauncher
+    prismlauncher
+    gamemode
 
     #messages
     discord
-    whatsapp-for-linux
+    karere
 
     qbittorrent
     distrobox
     bubblewrap
     fuse-overlayfs
-    dwarfs
 
     nicotine-plus
     kid3
 
     gimp
     dooit
-		zathura
+    zathura
 
-		obsidian
-		jupyter
+    # obsidian
+    # jupyter
+
+    inputs.waterfox.packages."${system}".default
   ];
 }

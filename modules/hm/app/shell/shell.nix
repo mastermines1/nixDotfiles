@@ -26,9 +26,12 @@ in {
     tldr
     eza
     feh
-    btop
+    btop-rocm
     fzf
     lazygit
+    man-pages
+    gnumake
+    nvi
   ];
 
   imports = [./tmux.nix];
@@ -87,18 +90,13 @@ in {
       '';
       shellAliases = myAliases;
 
-
-			plugins = [
-			];
+      plugins = [
+        {
+          name = "tide";
+          src = pkgs.fishPlugins.tide.src;
+        }
+      ];
     };
-
-    # starship = {
-    #   enable = true;
-    #   enableTransience = true;
-    #   settings = {
-    #     add_newline = false;
-    #   };
-    # };
 
     zoxide = {
       enable = true;

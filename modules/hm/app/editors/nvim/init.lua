@@ -22,12 +22,14 @@ vim.keymap.set({ 'n', 'v', 'x' }, '<leader>p', '"+p<CR>')
 vim.keymap.set('n', '<leader>c', ':edit ' .. vim.fn.expand('$MYVIMRC') .. '<CR>')
 
 vim.pack.add({
-	{ src = "https://github.com/christoomey/vim-tmux-navigator" },
+	-- { src = "https://github.com/christoomey/vim-tmux-navigator" },
 	{ src = "https://github.com/nvim-telescope/telescope.nvim" },
 	{ src = "https://github.com/nvim-lua/plenary.nvim" },
 	{ src = "https://github.com/nvimtools/none-ls.nvim" },
+	{ src = "https://github.com/m4xshen/autoclose.nvim" },
 })
 require('telescope').setup()
+require('autoclose').setup()
 
 local null_ls = require("null-ls")
 null_ls.setup({
@@ -38,8 +40,7 @@ null_ls.setup({
 	},
 })
 
-
-vim.lsp.enable({ "lua_ls", "nixd",  "ruff", "tinymist" })
+vim.lsp.enable({ "lua_ls", "nixd", "ruff", "tinymist", "clangd", "bashls", "texlab" })
 vim.lsp.inlay_hint.enable(true)
 vim.diagnostic.config({
 	virtual_lines = false,
@@ -49,8 +50,8 @@ vim.diagnostic.config({
 })
 
 vim.keymap.set('n', '<leader>gf', vim.lsp.buf.format)
+vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action)
 vim.keymap.set('n', '<leader>ff', ":Telescope find_files<CR>")
 vim.keymap.set('n', '<leader>fg', ":Telescope live_grep<CR>")
 vim.keymap.set('n', '<leader>b', ":Telescope buffers<CR>")
-
 vim.keymap.set('n', '<leader>h', ":Telescope help_tags<CR>")

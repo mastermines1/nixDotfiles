@@ -31,14 +31,11 @@ in {
     enable = true;
     scripts = with pkgs.mpvScripts; [
       sponsorblock
-      quality-menu
       reload
       autoload
-      mpv-cheatsheet
       mpv-playlistmanager
       webtorrent-mpv-hook
       coverart
-			mpris
     ];
   };
 }

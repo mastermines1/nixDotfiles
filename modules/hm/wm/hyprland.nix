@@ -6,7 +6,7 @@
 }: {
   imports = [
     ./scripts/power-menu.nix
-		./scripts/workspaces.nix
+    ./scripts/workspaces.nix
     ./wayland.nix
     ../app/desktop/${settings.bar}
     ../app/desktop/kanshi
@@ -15,8 +15,10 @@
   home.packages = with pkgs; [
     xdg-desktop-portal-hyprland
     wl-clipboard
+    cliphist
     slurp
     hyprshot
+    brightnessctl
   ];
 
   # services.copyq.enable = true;
@@ -49,7 +51,7 @@
         ]
         else if (settings.profile == "laptop")
         then [
-          "eDP-1,preferred,0x0,1"
+          # "eDP-1,preferred,0x0,1"
         ]
         else [];
 
@@ -70,16 +72,16 @@
         ]
         else if (settings.profile == "laptop")
         then [
-          "1,monitor:eDP, defualt:true"
-          "2,monitor:eDP"
-          "3,monitor:eDP"
-          "4,monitor:eDP"
-          "5,monitor:eDP-1"
-          "6,monitor:eDP-1"
-          "7,monitor:eDP"
-          "8,monitor:eDP-1"
-          "9,monitor:eDP"
-          "10,monitor:eDP-1"
+          # "1,monitor:eDP, defualt:true"
+          # "2,monitor:eDP"
+          # "3,monitor:eDP"
+          # "4,monitor:eDP"
+          # "5,monitor:eDP-1"
+          # "6,monitor:eDP-1"
+          # "7,monitor:eDP"
+          # "8,monitor:eDP-1"
+          # "9,monitor:eDP"
+          # "10,monitor:eDP-1"
         ]
         else [];
 
@@ -121,7 +123,6 @@
       };
 
       dwindle = {
-        pseudotile = 0; # enable pseudotiling on dwindle
         preserve_split = true;
       };
 
@@ -134,55 +135,41 @@
         "${settings.bar}"
         "mako"
         "mpris-notifier"
+				"${lib.getBin pkgs.mpd-discord-rpc}"
         "openrgb --minimized"
         "[workspace 5 silent] discord"
-        "[workspace 5 silent] wasistlos"
-        "[workspace 2 silent] zen"
+        "[workspace 2 silent] waterfox"
         "[workspace 4 silent] steam -console"
-        "[workspace 6 silent] kitty -T inori -e inori"
+        # "[workspace 6 silent] kitty -T rmpc -e rmpc"
         "[workspace 1 silent] kitty"
+        # "[workspace 5 silent] karere"
+        "wl-paste --type text --watch cliphist store # Stores only text data"
+        "wl-paste --type image --watch cliphist store # Stores only image data"
       ];
 
       windowrule = [
-        "monitor 1, class:discord"
-        "workspace 5, class:discord"
-        "monitor 1, class:wasistlos"
-        "workspace 5, class:wasistlos"
-        "monitor 1, class:(discord)"
-        "workspace 5, class:(discord)"
-        "monitor 1, class:(wasistlos)"
-        "workspace 5, class:(wasistlos)"
-        # "monitor 0, zen"
-        # "workspace 2, zen"
-        # "monitor 0, Alacritty"
-        # "workspace 1, Alacritty"
-        # "monitor 1, Spotify"
-        # "workspace 6, Spotify"
+        "match:class discord, monitor 1, workspace 5"
+        "match:class karere, monitor 1, workspace 5"
 
-        "monitor 0, class:steam"
-        "workspace 4 silent, class:steam"
-        "monitor 0, class:(steam)"
-        "workspace 4 silent, class:(steam)"
-        "monitor 0, title:^(Sign in to Steam)$"
-        "workspace 4 silent, title:^(Sign in to Steam)$"
-        "monitor 0, title:^(Special Offers)$"
-        "workspace 4 silent, title:^(Special Offers)$"
-        "monitor 0 silent, focus:0 nofocus, noinitalfocus, title:^(notificationtoasts_7_desktop)(.*)$"
-        "workspace 4 silent, class:^(steam_app_)(.*)$"
+        "match:class steam, monitor 0, workspace 4"
+        "match:title ^(Sign in to Steam)$, monitor 0, workspace 4"
+        "match:title ^(Special Offers)$, monitor 0, workspace 4"
+        "match:title ^(notificationtoasts_7_desktop)(.*)$, monitor 0 silent, workspace 4"
       ];
 
       bind = [
         "SUPER,RETURN,exec,kitty"
         "SUPER,Q,killactive"
         "SUPERSHIFT,L,exec,hyprlock"
-        "SUPERSHIFT,space,exec,hyprctl --batch \"dispatch togglefloating active; dispatch resizeactive 100 100\""
+        "SUPERSHIFT,space,exec,hyprctl dispatch togglefloating active"
         "SUPER,D,exec,fuzzel"
         "SUPER,P,pseudo"
-        "SUPER,F,fullscreen"
-        "SUPER,M,exec,zen"
+				"SUPER,F,fullscreen,1"
+        "SUPERSHIFT,F,fullscreen"
+        "SUPER,M,exec,waterfox"
         "SUPER,E,exec,emacsclient -c"
         "SUPERSHIFT,E,exec,power-menu"
-
+        "SUPER, V, exec, cliphist list | fuzzel --dmenu --with-nth 2 | cliphist decode | wl-copy"
         # Screenshots
         ",Print,exec,hyprshot -m region --clipboard-only -z"
         "SUPER,Print,exec,hyprshot -m region -z -o ~/Pictures/Screenshots"

@@ -46,7 +46,7 @@
     };
 
     "custom/music" = {
-      format = "{icon}{}";
+      format = "{icon}{text}";
       format-icons = {
         Paused = "";
         Stopped = "";
@@ -55,16 +55,15 @@
       tooltip = true;
       exec = "cavay -b 16 ";
       return-type = "json";
-      on-click = "playerctl play-pause";
-      on-scroll-up = "playerctl next";
-      on-scroll-down = "playerctl previous";
+      on-click = "${pkgs.rmpc}/bin/rmpc togglepause";
+      on-scroll-up = "${pkgs.rmpc}/bin/rmpc next";
+      on-scroll-down = "${pkgs.rmpc}/bin/rmpc prev";
       on-click-right = ''
-
         #!/usr/bin/env bash
-        if [ $(hyprctl clients -j | jq 'map(select(.title == "inori")) | length > 0') = "true" ]; then
-        	pkill inori
+        if [ $(hyprctl clients -j | jq 'map(select(.title == "rmpc")) | length > 0') = "true" ]; then
+        	pkill rmpc
         else
-        	hyprctl dispatch exec "[workspace 6 silent ] alacritty -T inori -e inori"
+        	hyprctl dispatch exec "[maximize] kitty -T rmpc -e rmpc"
         fi
       '';
     };
@@ -103,7 +102,7 @@ in {
           layer = "top";
           position = "top";
           output = "HDMI-A-1";
-          modules-left = ["tray"];
+          # modules-left = ["tray"];
           modules-center = ["custom/music"];
           modules-right = ["wireplumber" "clock#time"];
           inherit (moduleConfig) wireplumber "clock#time" "custom/music";

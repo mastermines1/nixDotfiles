@@ -15,4 +15,10 @@ in {
     image = config.home-manager.users.${settings.username}.stylix.image;
     polarity = "dark";
   };
+
+	
+	fonts.packages = with pkgs; [
+		nerd-fonts.jetbrains-mono
+	];
+
 }

@@ -36,10 +36,10 @@ in {
         package = pkgs.fira-code;
       };
 
-      emoji = {
-        package = pkgs.noto-fonts-emoji;
-        name = "Noto Color Emoji";
-      };
+      # emoji = {
+      #   package = pkgs.noto-fonts-emoji;
+      #   name = "Noto Color Emoji";
+      # };
       sizes = {
         applications = 11;
         desktop = 11;
