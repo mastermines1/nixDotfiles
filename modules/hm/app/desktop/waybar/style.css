@@ -32,11 +32,10 @@ window#waybar {
 }
 #custom-music {
     color: @base0B;
-    background: @base01;
-}
-#workspaces {
-    color: @base00;
-    background: @base0D;
+		padding: 2px;
+		margin-left: 4px;
+		margin-right: 4px;
+		/* background: @base0A; */
 }
 
 #workspaces button {
@@ -49,7 +48,11 @@ tooltip {
   border-width: 2px;
   border-style: solid;
   border-color: @base08;
-  background-color: white;
+}
+
+tooltip label {
+
+  background: @base00;
 }
 
 #clock {

@@ -6,9 +6,7 @@
 }: let
   # My shell aliases
   myAliases = {
-    cat = "bat";
     htop = "btop";
-    fd = "fd -Lu";
     ls = "eza";
     cd = "z";
     df = "df -h";
@@ -27,11 +25,10 @@ in {
     eza
     feh
     btop-rocm
+    rocmPackages.rocm-smi
     fzf
     lazygit
-    man-pages
-    gnumake
-    nvi
+    yazi
   ];
 
   imports = [./tmux.nix];
@@ -87,16 +84,21 @@ in {
       enable = true;
       interactiveShellInit = ''
         set fish_greeting # Disable greeting
+				set EDITOR nvim
       '';
       shellAliases = myAliases;
 
       plugins = [
-        {
-          name = "tide";
-          src = pkgs.fishPlugins.tide.src;
-        }
       ];
     };
+
+    # starship = {
+    #   enable = true;
+    #   enableTransience = true;
+    #   settings = {
+    #     add_newline = false;
+    #   };
+    # };
 
     zoxide = {
       enable = true;

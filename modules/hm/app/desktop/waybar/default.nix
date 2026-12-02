@@ -90,6 +90,7 @@ in {
   home.packages = with pkgs; [
     pavucontrol
     alsa-utils
+    mpc
   ];
 
   programs.waybar = {
